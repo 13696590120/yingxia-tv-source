@@ -1,0 +1,60 @@
+{
+  "name": "Yingxia TV",
+  "identifier": "yingxia-tv-source",
+  "subtitle": "Unofficial Apple TV builds of Yingxia",
+  "description": "Apple TV (tvOS) builds of Yingxia, generated from the official release list at yingxia.getmegaportal.com.",
+  "iconURL": "https://yingxia.getmegaportal.com/assets/icon-512.png",
+  "tintColor": "#E4572E",
+  "apps": [
+    {
+      "name": "Yingxia",
+      "bundleIdentifier": "com.jo32.yingxia.tv",
+      "developerName": "jo32",
+      "subtitle": "TVBox player for Apple TV",
+      "localizedDescription": "Yingxia for Apple TV (tvOS). Signed locally by atvloadly with your own Apple ID.",
+      "iconURL": "https://yingxia.getmegaportal.com/assets/icon-512.png",
+      "tintColor": "#E4572E",
+      "version": "1.8.40",
+      "versionDate": "2026-12-04",
+      "downloadURL": "https://download.getmegaportal.com/yingxia/1.8.40/Yingxia-1.8.40-tvos.ipa",
+      "size": 159133187,
+      "versions": [
+        {
+          "version": "1.8.40",
+          "buildVersion": "79",
+          "date": "2026-12-04",
+          "downloadURL": "https://download.getmegaportal.com/yingxia/1.8.40/Yingxia-1.8.40-tvos.ipa",
+          "size": 159133187
+        },
+        {
+          "version": "1.8.39",
+          "buildVersion": "78",
+          "date": "2026-12-03",
+          "downloadURL": "https://download.getmegaportal.com/yingxia/1.8.39/Yingxia-1.8.39-tvos.ipa",
+          "size": 157344856
+        },
+        {
+          "version": "1.8.38",
+          "buildVersion": "77",
+          "date": "2026-12-02",
+          "downloadURL": "https://download.getmegaportal.com/yingxia/1.8.38/Yingxia-1.8.38-tvos.ipa",
+          "size": 156318163
+        },
+        {
+          "version": "1.8.37",
+          "buildVersion": "76",
+          "date": "2026-12-01",
+          "downloadURL": "https://download.getmegaportal.com/yingxia/1.8.37/Yingxia-1.8.37-tvos.ipa",
+          "size": 151122900
+        },
+        {
+          "version": "1.8.36",
+          "buildVersion": "74",
+          "date": "2026-12-01",
+          "downloadURL": "https://download.getmegaportal.com/yingxia/1.8.36/Yingxia-1.8.36-tvos.ipa",
+          "size": 150923608
+        }
+      ]
+    }
+  ]
+}
