@@ -1,0 +1,117 @@
+name: Update Yingxia Apple TV source
+
+# 每天 01:17 UTC (北京时间 09:17) 检查官方版本，并把 source.json 更新到最新 tvOS 版。
+on:
+  schedule:
+    - cron: "17 1 * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/update-source.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-source
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Rebuild source.json from the official release list
+        run: |
+          python3 - <<'PY'
+          import json, sys, urllib.request
+
+          RELEASES = "https://yingxia.getmegaportal.com/releases.json"
+          IPA = "https://download.getmegaportal.com/yingxia/{v}/Yingxia-{v}-tvos.ipa"
+          KEEP = 5
+          UA = {"User-Agent": "yingxia-tv-source/1.0"}
+
+
+          def fetch_json(url):
+              req = urllib.request.Request(url, headers=UA)
+              with urllib.request.urlopen(req, timeout=60) as r:
+                  return json.load(r)
+
+
+          def ipa_size(url):
+              """Return Content-Length of the IPA, or 0 when it does not exist."""
+              try:
+                  req = urllib.request.Request(url, method="HEAD", headers=UA)
+                  with urllib.request.urlopen(req, timeout=60) as r:
+                      n = r.headers.get("Content-Length")
+                      return int(n) if r.status == 200 and n and n.isdigit() else 0
+              except Exception as exc:
+                  print("skip", url, exc)
+                  return 0
+
+
+          versions = []
+          for rel in fetch_json(RELEASES).get("releases", []):
+              version = str(rel.get("version") or "").strip()
+              if not version or "tvos" not in (rel.get("links") or {}):
+                  continue
+              url = IPA.format(v=version)
+              size = ipa_size(url)
+              if not size:
+                  continue
+              versions.append({
+                  "version": version,
+                  "buildVersion": str(rel.get("build") or ""),
+                  "date": str(rel.get("date") or ""),
+                  "downloadURL": url,
+                  "size": size,
+              })
+              if len(versions) >= KEEP:
+                  break
+
+          if not versions:
+              sys.exit("no tvOS build found, keeping the current source.json")
+
+          newest = versions[0]
+          source = {
+              "name": "Yingxia TV",
+              "identifier": "yingxia-tv-source",
+              "subtitle": "Unofficial Apple TV builds of Yingxia",
+              "description": "Apple TV (tvOS) builds of Yingxia, generated from the official release list at yingxia.getmegaportal.com.",
+              "iconURL": "https://yingxia.getmegaportal.com/assets/icon-512.png",
+              "tintColor": "#E4572E",
+              "apps": [{
+                  "name": "Yingxia",
+                  "bundleIdentifier": "com.jo32.yingxia.tv",
+                  "developerName": "jo32",
+                  "subtitle": "TVBox player for Apple TV",
+                  "localizedDescription": "Yingxia for Apple TV (tvOS). Signed locally by atvloadly with your own Apple ID.",
+                  "iconURL": "https://yingxia.getmegaportal.com/assets/icon-512.png",
+                  "tintColor": "#E4572E",
+                  "version": newest["version"],
+                  "versionDate": newest["date"],
+                  "downloadURL": newest["downloadURL"],
+                  "size": newest["size"],
+                  "versions": versions,
+              }],
+          }
+
+          with open("source.json", "w", encoding="utf-8") as f:
+              json.dump(source, f, ensure_ascii=False, indent=2)
+              f.write("\n")
+
+          print("source.json ->", newest["version"], "(%d builds)" % len(versions))
+          PY
+
+      - name: Commit when the version changed
+        run: |
+          if [ -z "$(git status --porcelain -- source.json)" ]; then
+            echo "source.json is already up to date"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add source.json
+          git commit -m "chore: refresh Yingxia Apple TV source"
+          git push
