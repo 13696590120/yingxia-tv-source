@@ -14,11 +14,18 @@
       "localizedDescription": "Yingxia for Apple TV (tvOS). Signed locally by atvloadly with your own Apple ID.",
       "iconURL": "https://yingxia.getmegaportal.com/assets/icon-512.png",
       "tintColor": "#E4572E",
-      "version": "1.8.51",
-      "versionDate": "2026-12-14",
-      "downloadURL": "https://download.getmegaportal.com/yingxia/1.8.51/Yingxia-1.8.51-tvos.ipa",
-      "size": 169772509,
+      "version": "1.8.52",
+      "versionDate": "2026-12-15",
+      "downloadURL": "https://download.getmegaportal.com/yingxia/1.8.52/Yingxia-1.8.52-tvos.ipa",
+      "size": 170375671,
       "versions": [
+        {
+          "version": "1.8.52",
+          "buildVersion": "91",
+          "date": "2026-12-15",
+          "downloadURL": "https://download.getmegaportal.com/yingxia/1.8.52/Yingxia-1.8.52-tvos.ipa",
+          "size": 170375671
+        },
         {
           "version": "1.8.51",
           "buildVersion": "90",
@@ -46,13 +53,6 @@
           "date": "2026-12-12",
           "downloadURL": "https://download.getmegaportal.com/yingxia/1.8.48/Yingxia-1.8.48-tvos.ipa",
           "size": 167379559
-        },
-        {
-          "version": "1.8.47",
-          "buildVersion": "86",
-          "date": "2026-12-11",
-          "downloadURL": "https://download.getmegaportal.com/yingxia/1.8.47/Yingxia-1.8.47-tvos.ipa",
-          "size": 167205784
         }
       ]
     }
